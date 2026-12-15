@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratorium Fisika Virtual | Bandul Matematis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HALAMAN IDENTITAS -->
+  <section id="halamanIdentitas" class="halaman-identitas">
+    <div class="kartu-identitas">
+      <div class="logo-lab">⚛</div>
+      <p class="label-atas">LABORATORIUM FISIKA VIRTUAL</p>
+      <h1>Simulasi Interaktif<br>Bandul Matematis</h1>
+      <p class="deskripsi">
+        Amati gerak bandul, lakukan percobaan, dan temukan hubungan
+        antara panjang tali dengan periode melalui kegiatan inkuiri.
+      </p>
+
+      <form id="formIdentitas">
+        <label for="namaSiswa">Nama lengkap</label>
+        <input id="namaSiswa" type="text" placeholder="Masukkan nama lengkap" required>
+
+        <label for="kelasSiswa">Kelas</label>
+        <input id="kelasSiswa" type="text" placeholder="Contoh: XI A" required>
+
+        <button type="submit" class="tombol utama tombol-masuk">
+          Masuk ke Laboratorium →
+        </button>
+      </form>
+      <p class="catatan-identitas">Media pembelajaran fisika berbasis web</p>
+    </div>
+  </section>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="aplikasi" class="aplikasi tersembunyi">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⚛</div>
+        <div>
+          <strong>LAB FISIKA</strong>
+          <small>Laboratorium Virtual</small>
+        </div>
+      </div>
+
+      <div class="profil-mini">
+        <div class="avatar">S</div>
+        <div>
+          <strong id="namaTampil">Nama Siswa</strong>
+          <small id="kelasTampil">Kelas</small>
+        </div>
+      </div>
+
+      <p class="menu-label">MENU UTAMA</p>
+      <nav class="menu-navigasi">
+        <button class="menu-item aktif" data-halaman="simulasi">⚙ Simulasi</button>
+        <button class="menu-item" data-halaman="grafik">▥ Grafik</button>
+        <button class="menu-item" data-halaman="data">▤ Data Percobaan</button>
+        <button class="menu-item" data-halaman="inkuiri">☷ Panduan Inkuiri</button>
+      </nav>
+
+      <div class="sidebar-bawah">
+        <span class="status-bulat"></span>
+        Sistem siap digunakan
+      </div>
+    </aside>
+
+    <main class="konten-utama">
+      <header class="header-atas">
+        <div>
+          <p class="label-atas">MEDIA PEMBELAJARAN FISIKA</p>
+          <h2 id="judulHalaman">Simulasi Bandul Matematis</h2>
+        </div>
+        <div class="header-kanan">
+          <span class="status-chip">● Laboratorium Aktif</span>
+          <button id="tombolKeluar" class="tombol-keluar">Keluar</button>
+        </div>
+      </header>
+
+      <!-- HALAMAN SIMULASI -->
+      <section id="halaman-simulasi" class="halaman-konten aktif">
+        <div class="sambutan">
+          <div>
+            <h3>Selamat datang di laboratorium!</h3>
+            <p>Atur parameter, jalankan simulasi, dan amati gerak bandul matematis.</p>
+          </div>
+          <div class="ikon-sambutan">🔬</div>
+        </div>
+
+        <div class="grid-simulasi">
+          <div class="kartu panel-simulasi">
+            <div class="judul-kartu">
+              <div>
+                <span class="nomor-bagian">01 / VISUALISASI</span>
+                <h3>Gerak Bandul</h3>
+              </div>
+              <span class="tag">Animasi langsung</span>
+            </div>
+
+            <div class="area-kanvas">
+              <canvas id="pendulumCanvas" width="800" height="430"></canvas>
+            </div>
+
+            <div class="kontrol-animasi">
+              <button id="tombolMulai" class="tombol utama">▶ Mulai</button>
+              <button id="tombolJeda" class="tombol sekunder">Ⅱ Jeda</button>
+              <button id="tombolUlang" class="tombol sekunder">↻ Ulangi</button>
+            </div>
+            <p class="catatan-kanvas">
+              Ilustrasi gerak bandul matematis. Amati perubahan posisi bandul terhadap waktu.
+            </p>
+          </div>
+
+          <div class="kartu panel-parameter">
+            <div class="judul-kartu">
+              <div>
+                <span class="nomor-bagian">02 / PENGATURAN</span>
+                <h3>Parameter Percobaan</h3>
+              </div>
+            </div>
+
+            <div class="parameter">
+              <div class="label-parameter">
+                <label for="panjangTali">Panjang tali (L)</label>
+                <strong><span id="nilaiPanjang">0.00</span> m</strong>
+              </div>
+              <input id="panjangTali" type="range" min="0" max="2" step="0.05" value="0">
+              <div class="rentang"><span>0 m</span><span>2 m</span></div>
+            </div>
+
+            <div class="parameter">
+              <div class="label-parameter">
+                <label for="sudutAwal">Sudut awal (θ₀)</label>
+                <strong><span id="nilaiSudut">0</span>°</strong>
+              </div>
+              <input id="sudutAwal" type="range" min="0" max="30" step="1" value="0">
+              <div class="rentang"><span>0°</span><span>30°</span></div>
+            </div>
+
+            <div class="parameter">
+              <div class="label-parameter">
+                <label for="kecepatanAnimasi">Kecepatan animasi</label>
+                <strong><span id="nilaiKecepatan">1</span>×</strong>
+              </div>
+              <input id="kecepatanAnimasi" type="range" min="0.5" max="2" step="0.5" value="1">
+              <div class="rentang"><span>0,5×</span><span>2×</span></div>
+            </div>
+
+            <div class="parameter tetap">
+              <div class="label-parameter">
+                <label>Percepatan gravitasi (g)</label>
+                <strong>9,8 m/s²</strong>
+              </div>
+              <small>Nilai gravitasi dianggap tetap selama percobaan.</small>
+            </div>
+
+            <div class="pesan-parameter" id="pesanParameter">
+              Atur panjang tali dan sudut awal untuk memulai simulasi.
+            </div>
+
+            <button id="tombolCatat" class="tombol catat" disabled>＋ Catat Data Percobaan</button>
+          </div>
+        </div>
+
+        <div class="grid-statistik">
+          <div class="kartu statistik">
+            <span>Periode (T)</span>
+            <strong id="nilaiPeriode">—</strong>
+            <small>sekon</small>
+          </div>
+          <div class="kartu statistik">
+            <span>Frekuensi (f)</span>
+            <strong id="nilaiFrekuensi">—</strong>
+            <small>hertz</small>
+          </div>
+          <div class="kartu statistik">
+            <span>Waktu simulasi</span>
+            <strong id="waktuSimulasi">0.00</strong>
+            <small>sekon</small>
+          </div>
+          <div class="kartu statistik rumus">
+            <span>Persamaan periode</span>
+            <strong>T = 2π√(L/g)</strong>
+            <small>Untuk sudut simpangan kecil</small>
+          </div>
+        </div>
+
+        <div class="kartu informasi">
+          <h3>Informasi Fisika</h3>
+          <p>
+            Periode bandul matematis adalah waktu yang diperlukan untuk melakukan
+            satu getaran penuh. Pada pendekatan sudut kecil, periode dipengaruhi
+            oleh panjang tali dan percepatan gravitasi, tetapi tidak bergantung
+            pada massa bandul.
+          </p>
+        </div>
+      </section>
+
+      <!-- HALAMAN GRAFIK -->
+      <section id="halaman-grafik" class="halaman-konten">
+        <div class="pengantar-halaman">
+          <span class="nomor-bagian">ANALISIS DATA</span>
+          <h3>Grafik Hasil Pengamatan</h3>
+          <p>Gunakan grafik untuk mengamati hubungan antarbesaran pada bandul matematis.</p>
+        </div>
+
+        <div class="kartu grafik-kartu">
+          <div class="judul-kartu">
+            <div>
+              <h3>Grafik Simpangan Sudut terhadap Waktu</h3>
+              <p>Hubungan θ terhadap t selama gerak bandul.</p>
+            </div>
+          </div>
+          <canvas id="motionGraph" width="900" height="360"></canvas>
+        </div>
+
+        <div class="kartu grafik-kartu">
+          <div class="judul-kartu">
+            <div>
+              <h3>Grafik Kuadrat Periode terhadap Panjang Tali</h3>
+              <p>Hubungan T² terhadap L berdasarkan data percobaan.</p>
+            </div>
+          </div>
+          <canvas id="experimentGraph" width="900" height="360"></canvas>
+        </div>
+      </section>
+
+      <!-- HALAMAN DATA -->
+      <section id="halaman-data" class="halaman-konten">
+        <div class="pengantar-halaman">
+          <span class="nomor-bagian">HASIL PERCOBAAN</span>
+          <h3>Tabel Data Pengamatan</h3>
+          <p>Data yang dicatat dari setiap pengaturan parameter akan ditampilkan di sini.</p>
+        </div>
+
+        <div class="kartu tabel-kartu">
+          <div class="judul-kartu">
+            <div>
+              <h3>Data Percobaan Bandul</h3>
+              <p>Catat beberapa variasi panjang tali untuk membandingkan periode.</p>
+            </div>
+            <button id="tombolHapusData" class="tombol bahaya">Hapus Semua Data</button>
+          </div>
+
+          <div class="wadah-tabel">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Panjang Tali (m)</th>
+                  <th>Sudut Awal (°)</th>
+                  <th>Periode (s)</th>
+                  <th>T² (s²)</th>
+                </tr>
+              </thead>
+              <tbody id="isiTabelData">
+                <tr class="baris-kosong">
+                  <td colspan="5">Belum ada data. Jalankan simulasi dan catat hasil percobaan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN INKUIRI -->
+      <section id="halaman-inkuiri" class="halaman-konten">
+        <div class="pengantar-halaman">
+          <span class="nomor-bagian">KEGIATAN PEMBELAJARAN</span>
+          <h3>Panduan Inkuiri Terbimbing</h3>
+          <p>Ikuti tahapan berikut untuk menemukan konsep bandul matematis melalui percobaan.</p>
+        </div>
+
+        <div class="alur-inkuiri">
+          <article class="kartu tahap-inkuiri">
+            <span class="angka-tahap">01</span>
+            <div>
+              <h3>Orientasi dan Mengamati</h3>
+              <p>Jalankan simulasi dan amati gerak bandul dari satu titik ke titik lainnya.</p>
+              <strong>Pertanyaan:</strong>
+              <p>Bagaimana pola gerak bandul ketika dilepaskan dari sudut tertentu?</p>
+            </div>
+          </article>
+
+          <article class="kartu tahap-inkuiri">
+            <span class="angka-tahap">02</span>
+            <div>
+              <h3>Merumuskan Prediksi</h3>
+              <p>Perkirakan pengaruh perubahan panjang tali terhadap waktu yang diperlukan untuk satu getaran.</p>
+              <strong>Pertanyaan:</strong>
+              <p>Apakah bandul dengan tali lebih panjang memiliki periode yang lebih besar?</p>
+            </div>
+          </article>
+
+          <article class="kartu tahap-inkuiri">
+            <span class="angka-tahap">03</span>
+            <div>
+              <h3>Melakukan Percobaan</h3>
+              <p>Ubah panjang tali, jalankan simulasi, kemudian catat hasil pengamatan.</p>
+              <strong>Petunjuk:</strong>
+              <p>Gunakan beberapa variasi panjang tali dengan nilai gravitasi tetap.</p>
+            </div>
+          </article>
+
+          <article class="kartu tahap-inkuiri">
+            <span class="angka-tahap">04</span>
+            <div>
+              <h3>Menganalisis Data</h3>
+              <p>Perhatikan tabel dan grafik T² terhadap L dari data yang telah dikumpulkan.</p>
+              <strong>Pertanyaan:</strong>
+              <p>Bagaimana pola hubungan antara kuadrat periode dan panjang tali?</p>
+            </div>
+          </article>
+
+          <article class="kartu tahap-inkuiri">
+            <span class="angka-tahap">05</span>
+            <div>
+              <h3>Menarik Kesimpulan</h3>
+              <p>Gunakan hasil pengamatan dan analisis grafik untuk menyusun kesimpulan.</p>
+              <strong>Pertanyaan:</strong>
+              <p>Apa kesimpulanmu tentang hubungan panjang tali dengan periode bandul?</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="kartu catatan-konsep">
+          <h3>Catatan Konsep</h3>
+          <p>
+            Simulasi menggunakan pendekatan bandul matematis dengan asumsi
+            sudut simpangan kecil dan hambatan udara diabaikan. Hasil simulasi
+            merupakan model ideal untuk membantu memahami konsep.
+          </p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Laboratorium Fisika Virtual · Simulasi Interaktif Bandul Matematis
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
